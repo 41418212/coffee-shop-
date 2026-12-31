@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>職人焙豆所 | 精品咖啡機與咖啡豆網路商店</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --ink: #231914;
+      --muted: #6c5d53;
+      --accent: #8b4a27;
+      --accent-dark: #683418;
+      --border: #e5ddd3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fcfbf9;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: #f5e9e1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .price { font-weight: 700; font-size: 1.05rem; margin: 8px 0 12px; }
+    .calc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .tech-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .tech-box { border: 1px dashed var(--border); border-radius: 10px; padding: 14px; }
+  </style>
+</head>
+<body>
+  <header id="navbar">
+    <nav class="nav">
+      <a class="brand" href="#hero">職人焙豆所</a>
+      <div class="nav-links">
+        <a href="#catalog">商品目錄</a>
+        <a href="#brew-guide">沖煮比例</a>
+        <a href="#cart">購物車 (<span id="cart-count">0</span>)</a>
+        <a href="#tech-index">加分項：技術索引</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div>
+        <span class="tag">2026 期末實作展示</span>
+        <h1 style="margin: 6px 0 10px;">把咖啡館的風味帶回家</h1>
+        <p style="color: var(--muted); margin: 0 0 16px;">
+          精選單品咖啡豆與家用義式／手沖咖啡機，支援分類篩選、黃金比例計算與購物車試算。
+        </p>
+        <a class="btn" href="#catalog" style="text-decoration:none; display:inline-block;">立即逛逛</a>
+      </div>
+      <div style="background:#efe6dc; border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:2.4rem;">☕</div>
+        <strong>每日新鮮烘焙</strong>
+        <p style="margin:6px 0 0; color:var(--muted); font-size:0.9rem;">滿 NT$ 1,500 免運費</p>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <h2 style="margin-top:0;">精選商品</h2>
+      <div class="filters">
+        <button class="btn btn-outline" onclick="filterProducts('all')">全部</button>
+        <button class="btn btn-outline" onclick="filterProducts('bean')">咖啡豆</button>
+        <button class="btn btn-outline" onclick="filterProducts('machine')">咖啡機</button>
+      </div>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <section id="brew-guide">
+      <h2 style="margin-top:0;">手沖黃金比例計算機</h2>
+      <div class="calc-row">
+        <label>咖啡粉量 (g)
+          <input id="coffee-g" type="number" value="15" min="5" max="100" oninput="calcBrew()" />
+        </label>
+        <label>粉水比 (1 : X)
+          <select id="ratio" onchange="calcBrew()">
+            <option value="15">1 : 15（濃郁）</option>
+            <option value="16" selected>1 : 16（均衡）</option>
+            <option value="17">1 : 17（清爽）</option>
+          </select>
+        </label>
+        <div><strong>建議注水量：<span id="water-ml">240</span> ml</strong></div>
+      </div>
+    </section>
+
+    <section id="cart">
+      <h2 style="margin-top:0;">購物車</h2>
+      <div id="cart-items">目前購物車是空的。</div>
+      <p style="margin-top:14px;"><strong>合計：NT$ <span id="cart-total">0</span></strong></p>
+      <button class="btn" onclick="checkout()">模擬結帳</button>
+    </section>
+
+    <section id="tech-index">
+      <h2 style="margin-top:0;">加分項：特殊技術與應用位置索引</h2>
+      <div class="tech-list">
+        <div class="tech-box">
+          <strong>CSS Grid + 響應式斷點</strong>
+          <p style="margin:6px 0; color:var(--muted); font-size:0.9rem;">應用於首頁雙欄與商品卡片自適應排列。</p>
+          <a href="#catalog">前往 #catalog →</a>
+        </div>
+        <div class="tech-box">
+          <strong>即時狀態篩選與計算</strong>
+          <p style="margin:6px 0; color:var(--muted); font-size:0.9rem;">原生 JS 篩選商品類別並即時計算粉水比。</p>
+          <a href="#brew-guide">前往 #brew-guide →</a>
+        </div>
+        <div class="tech-box">
+          <strong>本機持久化購物車</strong>
+          <p style="margin:6px 0; color:var(--muted); font-size:0.9rem;">使用 localStorage 保存購物車商品與數量。</p>
+          <a href="#cart">前往 #cart →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const products = [
+      { id: 1, name: "耶加雪菲 日曬 G1 (200g)", type: "bean", price: 480 },
+      { id: 2, name: "哥倫比亞 粉紅波旁 (200g)", type: "bean", price: 560 },
+      { id: 3, name: "雙鍋爐 PID 義式咖啡機", type: "machine", price: 18900 },
+      { id: 4, name: "溫控鵝頸手沖壺", type: "machine", price: 2680 }
+    ];
+    let currentFilter = "all";
+    let cart = JSON.parse(localStorage.getItem("coffee_cart") || "[]");
+
+    function filterProducts(type) {
+      currentFilter = type;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = currentFilter === "all" ? products : products.filter(p => p.type === currentFilter);
+      document.getElementById("product-grid").innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <span class="tag">${p.type === "bean" ? "咖啡豆" : "咖啡機/器具"}</span>
+            <h3 style="margin:4px 0;">${p.name}</h3>
+          </div>
+          <div>
+            <div class="price">NT$ ${p.price.toLocaleString()}</div>
+            <button class="btn" onclick="addToCart(${p.id})">加入購物車</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = cart.find(c => c.id === id);
+      if (item) item.qty += 1;
+      else {
+        const p = products.find(x => x.id === id);
+        cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      }
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("coffee_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cart-items");
+      const countEl = document.getElementById("cart-count");
+      const totalEl = document.getElementById("cart-total");
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      countEl.textContent = totalQty;
+      totalEl.textContent = totalPrice.toLocaleString();
+      if (!cart.length) {
+        box.textContent = "目前購物車是空的。";
+        return;
+      }
+      box.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <span>${c.name} × ${c.qty}</span>
+          <span>NT$ ${(c.price * c.qty).toLocaleString()}</span>
+        </div>
+      `).join("");
+    }
+
+    function calcBrew() {
+      const g = Number(document.getElementById("coffee-g").value) || 0;
+      const r = Number(document.getElementById("ratio").value) || 16;
+      document.getElementById("water-ml").textContent = Math.round(g * r);
+    }
+
+    function checkout() {
+      if (!cart.length) return alert("購物車目前是空的。");
+      alert("已收到模擬訂單，感謝選購！");
+      cart = [];
+      saveCart();
+    }
+
+    renderProducts();
+    renderCart();
+    calcBrew();
+  </script>
+</body>
+</html>
